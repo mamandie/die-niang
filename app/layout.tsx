@@ -7,7 +7,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "DIÉ NIANG — Développeuse Full Stack Web/Mobile",
   description:
-    "Portfolio de Dié NIANG, développeuse Full Stack spécialisée dans les applications web et mobiles.",
+    "Portfolio de Dié NIANG, Développeuse Full Stack spécialisée dans les applications web et mobiles.",
   icons: {
     icon: [
       { url: "/favicon.ico?v=dn-white", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
