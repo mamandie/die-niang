@@ -1,0 +1,149 @@
+"use client"
+
+import { useActionState, useEffect, useRef } from "react"
+import { useFormStatus } from "react-dom"
+import { CheckCircle2, AlertCircle, Send, ArrowUpRight, Github, Linkedin } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
+import { Label } from "@/components/ui/label"
+import { useLanguage } from "@/components/language-provider"
+import { dictionary, t } from "@/lib/i18n"
+import { profile } from "@/lib/content"
+import { Reveal } from "@/components/reveal"
+import { SectionHeading } from "@/components/section-heading"
+import { sendContactMessage } from "@/app/actions/contact"
+
+function SubmitButton() {
+  const { pending } = useFormStatus()
+  const { lang } = useLanguage()
+  return (
+    <Button type="submit" size="lg" className="w-full gap-2" disabled={pending}>
+      {pending ? (
+        t(dictionary.contact.sending, lang)
+      ) : (
+        <>
+          {t(dictionary.contact.send, lang)}
+          <Send className="h-4 w-4" />
+        </>
+      )}
+    </Button>
+  )
+}
+
+export function Contact() {
+  const { lang } = useLanguage()
+  const [state, formAction] = useActionState(sendContactMessage, null)
+  const formRef = useRef<HTMLFormElement>(null)
+
+  useEffect(() => {
+    if (state?.ok) formRef.current?.reset()
+  }, [state])
+
+  return (
+    <section id="contact" className="contact-section">
+      <div className="page-shell content-section">
+        <SectionHeading
+          index="07"
+          title={t(dictionary.contact.title, lang)}
+          subtitle={t(dictionary.contact.subtitle, lang)}
+        />
+
+        <div className="contact-layout">
+          <Reveal>
+            <div>
+              <a
+                href={`mailto:${profile.email}`}
+                className="contact-email"
+              >
+                {profile.email}
+                <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
+              </a>
+              <p className="contact-note">{lang === "fr" ? "Une application à imaginer, un produit à développer ou simplement envie d’échanger ? Je serai ravie d’en discuter." : "An application to imagine, a product to build, or just a conversation? I’d love to hear from you."}</p>
+              <div className="contact-socials">
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-link"
+                  aria-label="GitHub"
+                >
+                  <Github className="h-4 w-4" aria-hidden="true" /> GitHub
+                </a>
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-link"
+                  aria-label="LinkedIn"
+                >
+                  <Linkedin className="h-4 w-4" aria-hidden="true" /> LinkedIn
+                </a>
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={100}>
+            <form ref={formRef} action={formAction} className="contact-form space-y-5">
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="company">Company</label>
+                <input id="company" name="company" tabIndex={-1} autoComplete="off" />
+              </div>
+
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <Label htmlFor="name">{t(dictionary.contact.name, lang)}</Label>
+                  <Input
+                    id="name"
+                    name="name"
+                    autoComplete="name"
+                    required
+                    maxLength={200}
+                    placeholder={t(dictionary.contact.namePlaceholder, lang)}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="email">{t(dictionary.contact.email, lang)}</Label>
+                  <Input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    required
+                    placeholder={t(dictionary.contact.emailPlaceholder, lang)}
+                  />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="message">{t(dictionary.contact.message, lang)}</Label>
+                <Textarea
+                  id="message"
+                  name="message"
+                  required
+                  maxLength={5000}
+                  rows={6}
+                  placeholder={t(dictionary.contact.messagePlaceholder, lang)}
+                />
+              </div>
+
+              <SubmitButton />
+
+              {state?.ok && (
+                <p role="status" className="flex items-center gap-2 text-sm text-primary">
+                  <CheckCircle2 className="h-4 w-4" />
+                  {t(dictionary.contact.success, lang)}
+                </p>
+              )}
+              {state && !state.ok && (
+                <p role="alert" className="flex items-center gap-2 text-sm text-destructive">
+                  <AlertCircle className="h-4 w-4" />
+                  {t(dictionary.contact.error, lang)}
+                </p>
+              )}
+            </form>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  )
+}

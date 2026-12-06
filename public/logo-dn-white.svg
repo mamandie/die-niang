@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="30 35 440 440" fill="none" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">Dié Niang — DN</title>
+  <g transform="translate(0 -62.5) scale(1 1.25)" stroke="#ffffff" stroke-width="7" stroke-linejoin="miter">
+    <path d="M65 110H180L320 250L180 390H65V110Z"/>
+    <path d="M102 148H164L266 250L164 352H102V148Z"/>
+    <path d="M245 390V110L435 390V110"/>
+    <path d="M282 390V230L398 390M282 110L398 270V110"/>
+  </g>
+</svg>
