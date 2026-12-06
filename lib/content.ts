@@ -65,16 +65,17 @@ export const skills: SkillGroup[] = [
 
 export const projects: Project[] = [
   {
-    id: "goa",
-    title: "GIE Opportunité d’Afrique",
+    id: "ayos-staff-platform",
+    title: "AYOS Staff",
     description: {
-      fr: "Conception et développement d’un site vitrine moderne et responsive présentant les activités du GIE dans l’agriculture, le maritime, les technologies et le commerce. Le site intègre des animations fluides, des pages dédiées à chaque domaine et un formulaire de contact.",
-      en: "Design and development of a modern, responsive website showcasing the GIE’s activities in agriculture, maritime, technology and trade. The site features fluid animations, dedicated pages for each sector and a contact form.",
+      fr: "Conception et développement d’une plateforme connectant établissements hôteliers, intérimaires et administrateurs. La solution intègre la gestion des missions, les plannings, le pointage par QR code, la validation des heures, une messagerie et des tableaux de bord. Application mobile développée avec Flutter et déploiement sur AWS Lightsail automatisé via GitHub Actions.",
+      en: "Design and development of a platform connecting hotels, temporary staff and administrators. The solution includes assignment management, scheduling, QR code time tracking, timesheet approval, messaging and dashboards. Mobile app built with Flutter and deployment to AWS Lightsail automated through GitHub Actions.",
     },
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Motion", "PHP"],
-    image: "/projects/goa.webp",
-    demoUrl: "https://goa.sn/",
+    tags: ["React", "TypeScript", "Tailwind CSS", "Flutter", "Dart", "Node.js", "NestJS", "PostgreSQL", "Prisma", "AWS Lightsail", "PM2", "GitHub Actions"],
+    image: "/projects/ayos-staff.webp",
+    demoUrl: "https://ayostaff.com/",
     featured: true,
+    format: "web-mobile",
   },
   {
     id: "cabinet-meal",
@@ -89,17 +90,16 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    id: "ayos-staff-platform",
-    title: "AYOS Staff",
+    id: "goa",
+    title: "GIE Opportunité d’Afrique",
     description: {
-      fr: "Conception et développement d’une plateforme connectant établissements hôteliers, intérimaires et administrateurs. La solution intègre la gestion des missions, les plannings, le pointage par QR code, la validation des heures, une messagerie et des tableaux de bord. Application mobile développée avec Flutter et déploiement sur AWS Lightsail automatisé via GitHub Actions.",
-      en: "Design and development of a platform connecting hotels, temporary staff and administrators. The solution includes assignment management, scheduling, QR code time tracking, timesheet approval, messaging and dashboards. Mobile app built with Flutter and deployment to AWS Lightsail automated through GitHub Actions.",
+      fr: "Conception et développement d’un site vitrine moderne et responsive présentant les activités du GIE dans l’agriculture, le maritime, les technologies et le commerce. Le site intègre des animations fluides, des pages dédiées à chaque domaine et un formulaire de contact.",
+      en: "Design and development of a modern, responsive website showcasing the GIE’s activities in agriculture, maritime, technology and trade. The site features fluid animations, dedicated pages for each sector and a contact form.",
     },
-    tags: ["React", "TypeScript", "Tailwind CSS", "Flutter", "Dart", "Node.js", "NestJS", "PostgreSQL", "Prisma", "AWS Lightsail", "PM2", "GitHub Actions"],
-    image: "/projects/ayos-staff.webp",
-    demoUrl: "https://ayostaff.com/",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Motion", "PHP"],
+    image: "/projects/goa.webp",
+    demoUrl: "https://goa.sn/",
     featured: true,
-    format: "web-mobile",
   },
   {
     id: "ayos-flow",

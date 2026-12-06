@@ -36,6 +36,16 @@ export function Contact() {
   const [state, formAction] = useActionState(sendContactMessage, null)
   const formRef = useRef<HTMLFormElement>(null)
   const [fields, setFields] = useState({ name: "", email: "", message: "" })
+  const errors = {
+    not_configured: process.env.NODE_ENV === "development" ? dictionary.contact.localConfigurationError : dictionary.contact.unavailable,
+    missing_fields: dictionary.contact.missingFields,
+    invalid_email: dictionary.contact.invalidEmail,
+    too_long: dictionary.contact.tooLong,
+    send_failed: dictionary.contact.error,
+  }
+  const errorMessage = state?.error && state.error in errors
+    ? errors[state.error as keyof typeof errors]
+    : dictionary.contact.error
 
   function updateField(event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
     const { name, value } = event.target
@@ -152,7 +162,7 @@ export function Contact() {
               {state && !state.ok && (
                 <p role="alert" className="flex items-center gap-2 text-sm text-destructive">
                   <AlertCircle className="h-4 w-4" />
-                  {t(dictionary.contact.error, lang)}
+                  {t(errorMessage, lang)}
                 </p>
               )}
             </form>

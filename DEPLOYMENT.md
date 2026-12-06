@@ -14,6 +14,10 @@ Les messages sont envoyés par Resend à `dieniang32@gmail.com`. Le visiteur est
 
 Pour le développement local, copier `.env.example` vers `.env.local` et y renseigner la clé.
 
+La clé enregistrée sur Vercel n’est pas disponible sur `localhost`. Dans le fichier local `.env.local`, renseigner `RESEND_API_KEY="votre clé Resend"`, puis arrêter et relancer `npm run dev`. Laisser `.env.example` sans clé et ne jamais publier `.env.local` dans GitHub.
+
+Si le formulaire affiche une erreur, le statut HTTP 200 de la Server Action signifie seulement que la réponse du serveur a été reçue. Il ne confirme pas l’envoi du mail. Vérifier le résultat du formulaire et les journaux Resend avant de conclure à une livraison.
+
 ## Vercel
 
 - Dépôt GitHub : publier les dernières modifications avant de lancer le déploiement.

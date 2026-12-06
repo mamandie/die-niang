@@ -7,12 +7,11 @@ type Theme = "dark" | "light"
 const ThemeContext = createContext<{ theme: Theme; toggleTheme: () => void } | null>(null)
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("light")
+  const [theme, setTheme] = useState<Theme>("dark")
   const [initialized, setInitialized] = useState(false)
 
   useEffect(() => {
-    const stored = localStorage.getItem("theme")
-    setTheme(stored === "dark" ? "dark" : "light")
+    setTheme(document.documentElement.classList.contains("light") ? "light" : "dark")
     setInitialized(true)
   }, [])
 
@@ -20,7 +19,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     if (!initialized) return
     document.documentElement.classList.toggle("dark", theme === "dark")
     document.documentElement.classList.toggle("light", theme === "light")
-    localStorage.setItem("theme", theme)
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#111111" : "#f7f8fc")
+    try { localStorage.setItem("theme", theme) } catch { /* The toggle still works when storage is unavailable. */ }
   }, [theme, initialized])
 
   return <ThemeContext.Provider value={{ theme, toggleTheme: () => setTheme((value) => value === "dark" ? "light" : "dark") }}>{children}</ThemeContext.Provider>

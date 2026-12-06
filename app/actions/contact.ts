@@ -1,7 +1,10 @@
 "use server"
 
 import { Resend } from "resend"
+import { readFile } from "node:fs/promises"
+import { join } from "node:path"
 import { profile } from "@/lib/content"
+import { renderContactEmail } from "@/lib/contact-email"
 
 interface ContactResult {
   ok: boolean
@@ -33,17 +36,21 @@ export async function sendContactMessage(_prev: ContactResult | null, formData: 
   const to = process.env.CONTACT_EMAIL_TO?.trim() || profile.email
   const from = process.env.CONTACT_EMAIL_FROM?.trim() || "Portfolio Dié Niang <onboarding@resend.dev>"
   if (!apiKey) {
+    console.error("Contact email not configured: RESEND_API_KEY is missing from the server environment.")
     return { ok: false, error: "not_configured" }
   }
 
   try {
     const resend = new Resend(apiKey)
+    const emailContent = renderContactEmail({ name, email, message })
+    const logo = await readFile(join(process.cwd(), "public", "logo-dn-white.png"))
     const { data, error } = await resend.emails.send({
       from,
       to: [to],
       replyTo: email,
       subject: `Nouveau message du portfolio — ${name}`,
-      text: `Nom : ${name}\nE-mail : ${email}\n\n${message}`,
+      ...emailContent,
+      attachments: [{ filename: "logo-dn.png", content: logo.toString("base64"), contentType: "image/png", contentId: "dn-logo" }],
     })
     if (error || !data?.id) {
       console.error("Contact email delivery failed:", error?.name || "missing_email_id")

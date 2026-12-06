@@ -81,6 +81,11 @@ export const dictionary = {
     sending: { fr: "Envoi en cours...", en: "Sending..." },
     success: { fr: "Message envoyé ! Je vous réponds au plus vite.", en: "Message sent! I'll get back to you soon." },
     error: { fr: "Une erreur est survenue. Réessayez.", en: "Something went wrong. Please try again." },
+    unavailable: { fr: "L’envoi est temporairement indisponible. Contactez-moi directement par e-mail.", en: "Sending is temporarily unavailable. Please contact me directly by email." },
+    localConfigurationError: { fr: "Envoi non configuré en local : renseignez RESEND_API_KEY dans .env.local, puis redémarrez le serveur.", en: "Local sending is not configured: set RESEND_API_KEY in .env.local, then restart the server." },
+    missingFields: { fr: "Renseignez votre nom, votre adresse e-mail et votre message.", en: "Please enter your name, email address and message." },
+    invalidEmail: { fr: "Vérifiez votre adresse e-mail.", en: "Please check your email address." },
+    tooLong: { fr: "Limitez votre nom à 200 caractères et votre message à 5 000 caractères.", en: "Keep your name under 200 characters and your message under 5,000 characters." },
   },
   footer: {
     rights: { fr: "Tous droits réservés.", en: "All rights reserved." },

@@ -16,13 +16,15 @@ export default function Page() {
       <Navbar />
       <main id="main-content">
         <Hero />
-        <Projects projects={projects} />
-        <About />
-        <Skills />
-        <Experience />
-        <Education />
-        <Services />
-        <Contact />
+        <div id="portfolio-content">
+          <Projects projects={projects} />
+          <About />
+          <Skills />
+          <Experience />
+          <Education />
+          <Services />
+          <Contact />
+        </div>
       </main>
       <Footer />
     </>

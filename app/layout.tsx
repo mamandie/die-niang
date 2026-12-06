@@ -19,10 +19,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: "light dark",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#111111" },
-    { media: "(prefers-color-scheme: dark)", color: "#111111" },
-  ],
+  themeColor: "#111111",
 };
 
 export default function RootLayout({
@@ -31,7 +28,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className="light bg-background" suppressHydrationWarning>
+    <html lang="fr" className="dark bg-background" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("theme")==="light"?"light":"dark";document.documentElement.classList.remove("light","dark");document.documentElement.classList.add(t)}catch(e){}` }} />
+      </head>
       <body className="font-sans antialiased">
         <ThemeProvider><LanguageProvider>{children}</LanguageProvider></ThemeProvider>
         {process.env.NODE_ENV === "production" && <Analytics />}

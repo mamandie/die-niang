@@ -18,19 +18,22 @@ export function Projects({ projects }: { projects: Project[] }) {
       <SectionHeading index="01" title={fr ? "Mes réalisations" : "Selected work"} subtitle={fr ? "Du web, du mobile. Et surtout, du concret." : "Web, mobile, and ideas brought to life."} />
       <div className="project-timeline">
         {projects.map((project, i) => (
-          <Reveal key={project.id} className={`project-row project-color-${i % 5} ${i % 2 ? "project-reversed" : ""}`}>
-            <span className="timeline-dot" aria-hidden="true" />
+          <Reveal key={project.id} className={`project-row project-${project.id} ${i % 2 ? "project-reversed" : ""}`}>
             <div className="project-preview">
-              {project.id === "ayos-staff" ? (
-                <AyosStaffMockup lang={lang} />
-              ) : project.image ? (
-                <a href={project.demoUrl || project.repoUrl || "#contact"} target={project.demoUrl || project.repoUrl ? "_blank" : undefined} rel="noopener noreferrer" className="project-device" aria-label={`${t(dictionary.projects.demo, lang)} — ${project.title}`}>
-                  <div className="device-screen"><div className="browser-bar" aria-hidden="true"><span /><span /><span /><span className="browser-title">{project.title}</span></div><div className="project-screen"><Image src={project.image} alt={`${fr ? "Aperçu de" : "Preview of"} ${project.title}`} fill sizes="(max-width: 768px) 90vw, 520px" className="object-cover object-top" /></div></div>
-                  <span className="device-base" aria-hidden="true" />
-                </a>
-              ) : (
-                <div className="project-placeholder"><Smartphone size={48} strokeWidth={1.4} aria-hidden="true" /><strong>{project.title}</strong></div>
-              )}
+              <span className="timeline-dot" aria-hidden="true" />
+              <a href={project.demoUrl || project.repoUrl || "#contact"} target={project.demoUrl || project.repoUrl ? "_blank" : undefined} rel="noopener noreferrer" className="project-preview-link" aria-label={`${t(dictionary.projects.demo, lang)} — ${project.title}${project.demoUrl || project.repoUrl ? (fr ? " (nouvel onglet)" : " (new tab)") : ""}`}>
+                <span className="project-preview-label" aria-hidden="true"><span>{project.title}</span><ArrowUpRight size={16} /></span>
+                {project.id === "ayos-staff" ? (
+                  <AyosStaffMockup lang={lang} />
+                ) : project.image ? (
+                  <div className="project-device">
+                    <div className="device-screen"><div className="browser-bar" aria-hidden="true"><span /><span /><span /><span className="browser-title">{project.title}</span></div><div className="project-screen"><Image src={project.image} alt={`${fr ? "Aperçu de" : "Preview of"} ${project.title}`} fill sizes="(max-width: 639px) 70vw, (max-width: 899px) 34vw, 360px" className="object-cover object-top" /></div></div>
+                    <span className="device-base" aria-hidden="true" />
+                  </div>
+                ) : (
+                  <div className="project-placeholder"><Smartphone size={48} strokeWidth={1.4} aria-hidden="true" /><strong>{project.title}</strong></div>
+                )}
+              </a>
             </div>
             <article className="project-description">
               <span className="project-category">{String(i + 1).padStart(2, "0")} / {project.format === "web-mobile" ? (fr ? "Plateforme web & mobile · Intérim hôtelier" : "Web & mobile platform · Hospitality staffing") : project.format === "mobile" ? (fr ? "Application mobile" : "Mobile application") : (fr ? "Développement web" : "Web development")}</span>

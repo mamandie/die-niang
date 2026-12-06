@@ -41,6 +41,9 @@ export function Navbar() {
             {mainSections.map(section => <a key={section} href={`#${section}`}>{t(dictionary.nav[section], lang)}</a>)}
           </div>
           <div className="header-actions">
+            <button type="button" className="header-theme-toggle" onClick={toggleTheme} aria-label={theme === "dark" ? (fr ? "Activer le mode clair" : "Switch to light mode") : (fr ? "Activer le mode sombre" : "Switch to dark mode")} title={fr ? (theme === "dark" ? "Mode clair" : "Mode sombre") : (theme === "dark" ? "Light mode" : "Dark mode")}>
+              {theme === "dark" ? <Sun size={21} strokeWidth={1.7} aria-hidden="true" /> : <Moon size={21} strokeWidth={1.7} aria-hidden="true" />}
+            </button>
             <a href="#contact" className="header-contact" aria-label={fr ? "Me contacter" : "Get in touch"}><Send size={23} strokeWidth={1.7} aria-hidden="true" /></a>
             <button type="button" className="header-menu-toggle" onClick={() => setOpen(value => !value)} aria-expanded={open} aria-controls="mobile-navigation" aria-label={open ? (fr ? "Fermer le menu" : "Close menu") : (fr ? "Ouvrir le menu" : "Open menu")}>
               {open ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}

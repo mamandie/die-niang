@@ -28,7 +28,7 @@ export function Hero() {
         <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github size={29} strokeWidth={2} /></a>
       </div>
       <a href="#projects" className="hero-work-link">
-        <span>{fr ? "Mes réalisations" : "Latest works"}</span>
+        <span>{fr ? "Dernières réalisations" : "Latest works"}</span>
         <ArrowDown size={31} strokeWidth={1.5} aria-hidden="true" />
       </a>
     </section>
