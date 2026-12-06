@@ -19,7 +19,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     if (!initialized) return
     document.documentElement.classList.toggle("dark", theme === "dark")
     document.documentElement.classList.toggle("light", theme === "light")
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#111111" : "#f7f8fc")
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#051710" : "#f5f5ed")
     try { localStorage.setItem("theme", theme) } catch { /* The toggle still works when storage is unavailable. */ }
   }, [theme, initialized])
 

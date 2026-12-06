@@ -4,9 +4,9 @@ export function BrandMark({ gradient = false }: { gradient?: boolean }) {
       {gradient && (
         <defs>
           <linearGradient id="hero-brand-gradient" x1="370" y1="80" x2="130" y2="420" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#169bbd" />
-            <stop offset=".5" stopColor="#2567a5" />
-            <stop offset="1" stopColor="#393477" />
+            <stop stopColor="var(--brand-highlight)" />
+            <stop offset=".5" stopColor="var(--brand-mid)" />
+            <stop offset="1" stopColor="var(--brand-shadow)" />
           </linearGradient>
         </defs>
       )}

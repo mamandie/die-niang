@@ -31,6 +31,19 @@ export function AmbientField() {
     let bodies: PhysicsBody[] = []
     let center: PhysicsBody | null = null
     let physics: typeof import("matter-js") | null = null
+    let palette: string[] = []
+
+    function updatePalette() {
+      const style = getComputedStyle(surface)
+      palette = ["polygon", "line", "small", "orb", "warm", "large"].map(name => style.getPropertyValue(`--ambient-${name}`).trim())
+      bodies.forEach((body, index) => {
+        const group = Math.floor(index / 4)
+        const kind = index % 4
+        body.render.fillStyle = kind === 0 ? palette[0] : kind === 1 ? palette[2] : kind === 2 ? (group % 4 === 0 ? palette[4] : palette[3]) : palette[5]
+        body.render.strokeStyle = palette[1]
+      })
+      paint()
+    }
 
     function clearWorld() {
       if (engine && physics) {
@@ -54,8 +67,8 @@ export function AmbientField() {
           })
           ctx.closePath()
         }
-        ctx.fillStyle = body.render.fillStyle || "#212124"
-        ctx.strokeStyle = body.render.strokeStyle || "#101014"
+        ctx.fillStyle = body.render.fillStyle || palette[0]
+        ctx.strokeStyle = body.render.strokeStyle || palette[1]
         ctx.lineWidth = body.render.lineWidth || 1
         ctx.fill()
         ctx.stroke()
@@ -63,7 +76,7 @@ export function AmbientField() {
       if (center?.circleRadius) {
         ctx.beginPath()
         ctx.arc(center.position.x, center.position.y, center.circleRadius, 0, Math.PI * 2)
-        ctx.fillStyle = "#000000"
+        ctx.fillStyle = palette[1]
         ctx.fill()
       }
     }
@@ -135,7 +148,7 @@ export function AmbientField() {
           frictionAir: 0.025,
           friction: 0.05,
           restitution: 0.35,
-          render: { fillStyle: "#212124", strokeStyle: "#09090d", lineWidth: 1.1 },
+          render: { lineWidth: 1.1 },
         })
         physics.Body.setMass(polygon, radius / 22)
         bodies.push(polygon)
@@ -144,8 +157,6 @@ export function AmbientField() {
             frictionAir: size === 2 ? 0.15 : 0.018,
             restitution: 0.4,
             render: {
-              fillStyle: size === 0 ? "#3a3a47" : size === 1 ? (index % 4 === 0 ? "#3b354b" : "#30414e") : "#19191d",
-              strokeStyle: "#111115",
               lineWidth: 1,
             },
           })
@@ -155,7 +166,7 @@ export function AmbientField() {
       }
       physics.Composite.add(engine.world, bodies)
       surface.dataset.mode = reducedMotion.matches ? "static" : "physics"
-      paint()
+      updatePalette()
       resume()
     }
 
@@ -168,6 +179,8 @@ export function AmbientField() {
     function leave() { pointerActive = false }
     const resizeObserver = new ResizeObserver(() => { void configure() })
     const visibilityObserver = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; resume() })
+    const themeObserver = new MutationObserver(updatePalette)
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
     resizeObserver.observe(surface)
     visibilityObserver.observe(surface)
     hero.addEventListener("pointermove", move, { passive: true })
@@ -181,6 +194,7 @@ export function AmbientField() {
       cancelAnimationFrame(frame)
       resizeObserver.disconnect()
       visibilityObserver.disconnect()
+      themeObserver.disconnect()
       hero.removeEventListener("pointermove", move)
       hero.removeEventListener("pointerleave", leave)
       document.removeEventListener("visibilitychange", resume)

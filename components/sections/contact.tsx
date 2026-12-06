@@ -60,7 +60,7 @@ export function Contact() {
   }, [state])
 
   return (
-    <section id="contact" className="contact-section">
+    <section id="contact" className="contact-section forest-section">
       <div className="page-shell content-section">
         <SectionHeading
           index="07"

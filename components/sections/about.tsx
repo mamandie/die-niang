@@ -13,7 +13,7 @@ export function About() {
   const fr = lang === "fr"
 
   return (
-    <section id="about" className="about-section section-tint">
+    <section id="about" className="about-section section-tint forest-section">
       <div className="page-shell content-section">
         <SectionHeading index="02" title={fr ? "Un peu plus sur moi" : "A little about me"} subtitle={fr ? "La personne derrière les lignes de code." : "The person behind the lines of code."} />
         <div className="about-layout">
