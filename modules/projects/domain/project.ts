@@ -7,7 +7,7 @@ export interface ProjectEntity {
   description: { fr: string; en: string }
   tags: string[]
   image: string
-  format?: "web" | "mobile"
+  format?: "web" | "mobile" | "web-mobile"
   demoUrl?: string
   repoUrl?: string
   featured: boolean

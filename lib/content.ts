@@ -9,7 +9,7 @@ export interface Project {
   demoUrl?: string;
   repoUrl?: string;
   featured?: boolean;
-  format?: "web" | "mobile";
+  format?: "web" | "mobile" | "web-mobile";
 }
 
 export interface Experience {
@@ -89,6 +89,19 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    id: "ayos-staff-platform",
+    title: "AYOS Staff",
+    description: {
+      fr: "Conception et développement d’une plateforme connectant établissements hôteliers, intérimaires et administrateurs. La solution intègre la gestion des missions, les plannings, le pointage par QR code, la validation des heures, une messagerie et des tableaux de bord. Application mobile développée avec Flutter et déploiement sur AWS Lightsail automatisé via GitHub Actions.",
+      en: "Design and development of a platform connecting hotels, temporary staff and administrators. The solution includes assignment management, scheduling, QR code time tracking, timesheet approval, messaging and dashboards. Mobile app built with Flutter and deployment to AWS Lightsail automated through GitHub Actions.",
+    },
+    tags: ["React", "TypeScript", "Tailwind CSS", "Flutter", "Dart", "Node.js", "NestJS", "PostgreSQL", "Prisma", "AWS Lightsail", "PM2", "GitHub Actions"],
+    image: "/projects/ayos-staff.webp",
+    demoUrl: "https://ayostaff.com/",
+    featured: true,
+    format: "web-mobile",
+  },
+  {
     id: "ayos-flow",
     title: "AYOS Flow",
     description: {
@@ -112,7 +125,7 @@ export const projects: Project[] = [
   },
   {
     id: "ayos-staff",
-    title: "AYOS Staff",
+    title: "AYOS Staff Mobile",
     description: {
       fr: "L’espace salarié AYOS, dans une application mobile : consulter ses missions, retrouver son planning et garder ses documents à portée de main. Développée avec Flutter et une API NestJS.",
       en: "The AYOS employee workspace in a mobile app: view assignments, check schedules and keep documents close at hand. Built with Flutter and a NestJS API.",

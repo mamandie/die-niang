@@ -33,7 +33,7 @@ export function Projects({ projects }: { projects: Project[] }) {
               )}
             </div>
             <article className="project-description">
-              <span className="project-category">{String(i + 1).padStart(2, "0")} / {project.format === "mobile" ? (fr ? "Application mobile" : "Mobile application") : (fr ? "Développement web" : "Web development")}</span>
+              <span className="project-category">{String(i + 1).padStart(2, "0")} / {project.format === "web-mobile" ? (fr ? "Plateforme web & mobile · Intérim hôtelier" : "Web & mobile platform · Hospitality staffing") : project.format === "mobile" ? (fr ? "Application mobile" : "Mobile application") : (fr ? "Développement web" : "Web development")}</span>
               <h3>{project.title}</h3>
               <p>{t(project.description, lang)}</p>
               <ul className="project-tags" aria-label="Technologies">{project.tags.map(tag => <li key={tag}>#{tag.toLowerCase().replaceAll(" ", "")}</li>)}</ul>
