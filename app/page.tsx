@@ -8,27 +8,15 @@ import { Education } from "@/components/sections/education"
 import { Services } from "@/components/sections/services"
 import { Contact } from "@/components/sections/contact"
 import { Footer } from "@/components/footer"
-import { staticProjectFallback } from "@/modules/projects"
+import { projects } from "@/lib/content"
 
 export default function Page() {
-  const projects = staticProjectFallback()
-
   return (
     <>
       <Navbar />
       <main id="main-content">
         <Hero />
-        <Projects projects={projects.map(({ id, title, description, tags, image, demoUrl, repoUrl, featured, format }) => ({
-          id,
-          title,
-          description,
-          tags,
-          image,
-          demoUrl,
-          repoUrl,
-          featured,
-          format: format ?? "web",
-        }))} />
+        <Projects projects={projects} />
         <About />
         <Skills />
         <Experience />

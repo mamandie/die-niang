@@ -1,6 +1,6 @@
 "use client"
 
-import { useActionState, useEffect, useRef } from "react"
+import { useActionState, useEffect, useRef, useState, type ChangeEvent } from "react"
 import { useFormStatus } from "react-dom"
 import { CheckCircle2, AlertCircle, Send, ArrowUpRight, Github, Linkedin } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -35,9 +35,18 @@ export function Contact() {
   const { lang } = useLanguage()
   const [state, formAction] = useActionState(sendContactMessage, null)
   const formRef = useRef<HTMLFormElement>(null)
+  const [fields, setFields] = useState({ name: "", email: "", message: "" })
+
+  function updateField(event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
+    const { name, value } = event.target
+    setFields(current => ({ ...current, [name]: value }))
+  }
 
   useEffect(() => {
-    if (state?.ok) formRef.current?.reset()
+    if (state?.ok) {
+      setFields({ name: "", email: "", message: "" })
+      formRef.current?.reset()
+    }
   }, [state])
 
   return (
@@ -96,6 +105,8 @@ export function Contact() {
                   <Input
                     id="name"
                     name="name"
+                    value={fields.name}
+                    onChange={updateField}
                     autoComplete="name"
                     required
                     maxLength={200}
@@ -107,6 +118,8 @@ export function Contact() {
                   <Input
                     id="email"
                     name="email"
+                    value={fields.email}
+                    onChange={updateField}
                     type="email"
                     autoComplete="email"
                     required
@@ -119,6 +132,8 @@ export function Contact() {
                 <Textarea
                   id="message"
                   name="message"
+                  value={fields.message}
+                  onChange={updateField}
                   required
                   maxLength={5000}
                   rows={6}

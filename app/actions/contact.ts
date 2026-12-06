@@ -1,6 +1,7 @@
 "use server"
 
 import { Resend } from "resend"
+import { profile } from "@/lib/content"
 
 interface ContactResult {
   ok: boolean
@@ -28,28 +29,29 @@ export async function sendContactMessage(_prev: ContactResult | null, formData: 
     return { ok: false, error: "too_long" }
   }
 
-  const apiKey = process.env.RESEND_API_KEY
-  const to = process.env.CONTACT_EMAIL_TO
-  if (!apiKey || !to) {
+  const apiKey = process.env.RESEND_API_KEY?.trim()
+  const to = process.env.CONTACT_EMAIL_TO?.trim() || profile.email
+  const from = process.env.CONTACT_EMAIL_FROM?.trim() || "Portfolio Dié Niang <onboarding@resend.dev>"
+  if (!apiKey) {
     return { ok: false, error: "not_configured" }
   }
 
   try {
     const resend = new Resend(apiKey)
-    const { error } = await resend.emails.send({
-      from: "Portfolio Contact <onboarding@resend.dev>",
+    const { data, error } = await resend.emails.send({
+      from,
       to: [to],
       replyTo: email,
-      subject: `New portfolio message from ${name}`,
-      text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+      subject: `Nouveau message du portfolio — ${name}`,
+      text: `Nom : ${name}\nE-mail : ${email}\n\n${message}`,
     })
-    if (error) {
-      console.log("[v0] Resend error:", error)
+    if (error || !data?.id) {
+      console.error("Contact email delivery failed:", error?.name || "missing_email_id")
       return { ok: false, error: "send_failed" }
     }
     return { ok: true }
-  } catch (err) {
-    console.log("[v0] Contact action error:", err)
+  } catch {
+    console.error("Contact email delivery failed: request_error")
     return { ok: false, error: "send_failed" }
   }
 }

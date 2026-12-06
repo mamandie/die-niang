@@ -9,7 +9,6 @@ __v0_jsx-dev-runtime.ts
 # Environment variables
 .env*.local
 .env
-generated/prisma/
 
 # Common ignores
 node_modules
