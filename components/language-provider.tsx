@@ -15,17 +15,16 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLang] = useState<Lang>("fr")
 
   useEffect(() => {
-    const stored = typeof window !== "undefined" ? (localStorage.getItem("lang") as Lang | null) : null
-    if (stored === "fr" || stored === "en") {
-      setLang(stored)
-    } else if (typeof navigator !== "undefined" && navigator.language.startsWith("en")) {
-      setLang("en")
-    }
+    // Keep the French URL stable for indexing; an explicit language choice still persists.
+    try {
+      const stored = localStorage.getItem("lang")
+      if (stored === "fr" || stored === "en") setLang(stored)
+    } catch { /* The French content remains usable without local storage. */ }
   }, [])
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      localStorage.setItem("lang", lang)
+      try { localStorage.setItem("lang", lang) } catch { /* Language switching still works. */ }
       document.documentElement.lang = lang
     }
   }, [lang])

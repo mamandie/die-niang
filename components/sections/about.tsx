@@ -15,7 +15,7 @@ export function About() {
   return (
     <section id="about" className="about-section section-tint forest-section">
       <div className="page-shell content-section">
-        <SectionHeading index="02" title={fr ? "Un peu plus sur moi" : "A little about me"} subtitle={fr ? "La personne derrière les lignes de code." : "The person behind the lines of code."} />
+        <SectionHeading index="02" title={fr ? "Un peu plus sur moi" : "A little about me"} subtitle={fr ? "Développeuse Full Stack à Dakar, du web au mobile." : "Full Stack developer in Dakar, from web to mobile."} />
         <div className="about-layout">
           <Reveal>
             <figure className="about-portrait">

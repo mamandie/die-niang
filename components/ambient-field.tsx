@@ -76,7 +76,7 @@ export function AmbientField() {
       if (center?.circleRadius) {
         ctx.beginPath()
         ctx.arc(center.position.x, center.position.y, center.circleRadius, 0, Math.PI * 2)
-        ctx.fillStyle = palette[1]
+        ctx.fillStyle = "#000000"
         ctx.fill()
       }
     }

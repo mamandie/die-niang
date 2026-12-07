@@ -9,10 +9,12 @@ import { Services } from "@/components/sections/services"
 import { Contact } from "@/components/sections/contact"
 import { Footer } from "@/components/footer"
 import { projects } from "@/lib/content"
+import { getStructuredData } from "@/lib/seo"
 
 export default function Page() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(getStructuredData()).replace(/</g, "\\u003c") }} />
       <Navbar />
       <main id="main-content">
         <Hero />

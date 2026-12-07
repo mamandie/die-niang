@@ -35,7 +35,6 @@ export function Reveal({
       ref={ref}
       className={className}
       style={{
-        opacity: visible ? undefined : 0,
         animation: visible ? `fade-up 0.7s cubic-bezier(0.22,1,0.36,1) ${delay}ms both` : undefined,
       }}
     >
