@@ -1,6 +1,8 @@
 interface ContactEmail {
+  firstName: string
   name: string
   email: string
+  phone: string
   message: string
 }
 
@@ -11,14 +13,16 @@ function escapeHtml(value: string) {
 }
 
 /** Table layout and inline styles keep the notification readable in email clients. */
-export function renderContactEmail({ name, email, message }: ContactEmail) {
-  const safeName = escapeHtml(name)
+export function renderContactEmail({ firstName, name, email, phone, message }: ContactEmail) {
+  const fullName = `${firstName} ${name}`
+  const safeName = escapeHtml(fullName)
   const safeEmail = escapeHtml(email)
+  const safePhone = escapeHtml(phone || "Non renseigné")
   const safeMessage = escapeHtml(message).replace(/\r\n|\r|\n/g, "<br />")
   const replyUrl = escapeHtml(`mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent("Re: Votre message à Dié Niang")}`)
 
   return {
-    text: `Nouveau message du portfolio de Dié Niang\n\nNom : ${name}\nE-mail : ${email}\n\n${message}\n\nRépondez directement à cet e-mail pour contacter ${name}.`,
+    text: `Nouveau message du portfolio de Dié Niang\n\nPrénom : ${firstName}\nNom : ${name}\nE-mail : ${email}\nTéléphone : ${phone || "Non renseigné"}\n\n${message}\n\nRépondez directement à cet e-mail pour contacter ${fullName}.`,
     html: `<!doctype html>
 <html lang="fr">
 <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Nouveau message — Dié Niang</title></head>
@@ -49,6 +53,7 @@ export function renderContactEmail({ name, email, message }: ContactEmail) {
             </td></tr>
             <tr><td style="padding:0 20px 18px;word-break:break-word;">
               <a href="${replyUrl}" style="color:#4263c8;font-size:14px;line-height:22px;text-decoration:none;">${safeEmail}</a>
+              <p style="margin:8px 0 0;color:#343b52;font-size:14px;line-height:22px;">Téléphone : ${safePhone}</p>
             </td></tr>
           </table>
         </td></tr>

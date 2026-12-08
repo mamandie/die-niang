@@ -19,10 +19,10 @@ export default function Page() {
       <main id="main-content">
         <Hero />
         <div id="portfolio-content">
-          <Projects projects={projects} />
+          <div className="portfolio-section"><Projects projects={projects} /></div>
           <About />
-          <Skills />
-          <Experience />
+          <div className="portfolio-section"><Skills /></div>
+          <div className="portfolio-section"><Experience /></div>
           <Education />
           <Services />
           <Contact />

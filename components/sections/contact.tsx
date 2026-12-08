@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { useActionState, useEffect, useRef, useState, type ChangeEvent } from "react"
 import { useFormStatus } from "react-dom"
 import { CheckCircle2, AlertCircle, Send, ArrowUpRight, Github, Linkedin } from "lucide-react"
@@ -13,6 +14,7 @@ import { profile } from "@/lib/content"
 import { Reveal } from "@/components/reveal"
 import { SectionHeading } from "@/components/section-heading"
 import { sendContactMessage } from "@/app/actions/contact"
+import contactBackground from "@/public/Espace de travail du développeur Néon.png"
 
 function SubmitButton() {
   const { pending } = useFormStatus()
@@ -35,11 +37,12 @@ export function Contact() {
   const { lang } = useLanguage()
   const [state, formAction] = useActionState(sendContactMessage, null)
   const formRef = useRef<HTMLFormElement>(null)
-  const [fields, setFields] = useState({ name: "", email: "", message: "" })
+  const [fields, setFields] = useState({ firstName: "", name: "", email: "", phone: "", message: "" })
   const errors = {
     not_configured: process.env.NODE_ENV === "development" ? dictionary.contact.localConfigurationError : dictionary.contact.unavailable,
     missing_fields: dictionary.contact.missingFields,
     invalid_email: dictionary.contact.invalidEmail,
+    invalid_phone: dictionary.contact.invalidPhone,
     too_long: dictionary.contact.tooLong,
     send_failed: dictionary.contact.error,
   }
@@ -54,14 +57,17 @@ export function Contact() {
 
   useEffect(() => {
     if (state?.ok) {
-      setFields({ name: "", email: "", message: "" })
+      setFields({ firstName: "", name: "", email: "", phone: "", message: "" })
       formRef.current?.reset()
     }
   }, [state])
 
   return (
     <section id="contact" className="contact-section forest-section">
-      <div className="page-shell content-section">
+      <div className="contact-background" aria-hidden="true">
+        <Image src={contactBackground} alt="" fill sizes="100vw" placeholder="blur" className="contact-backdrop" />
+      </div>
+      <div className="contact-content page-shell content-section">
         <SectionHeading
           index="07"
           title={t(dictionary.contact.title, lang)}
@@ -111,18 +117,33 @@ export function Contact() {
 
               <div className="grid gap-5 sm:grid-cols-2">
                 <div className="space-y-2">
+                  <Label htmlFor="firstName">{t(dictionary.contact.firstName, lang)}</Label>
+                  <Input
+                    id="firstName"
+                    name="firstName"
+                    value={fields.firstName}
+                    onChange={updateField}
+                    autoComplete="given-name"
+                    required
+                    maxLength={100}
+                    placeholder={t(dictionary.contact.firstNamePlaceholder, lang)}
+                  />
+                </div>
+                <div className="space-y-2">
                   <Label htmlFor="name">{t(dictionary.contact.name, lang)}</Label>
                   <Input
                     id="name"
                     name="name"
                     value={fields.name}
                     onChange={updateField}
-                    autoComplete="name"
+                    autoComplete="family-name"
                     required
                     maxLength={200}
                     placeholder={t(dictionary.contact.namePlaceholder, lang)}
                   />
                 </div>
+              </div>
+              <div className="grid gap-5 sm:grid-cols-2">
                 <div className="space-y-2">
                   <Label htmlFor="email">{t(dictionary.contact.email, lang)}</Label>
                   <Input
@@ -134,6 +155,19 @@ export function Contact() {
                     autoComplete="email"
                     required
                     placeholder={t(dictionary.contact.emailPlaceholder, lang)}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="phone">{t(dictionary.contact.phone, lang)}</Label>
+                  <Input
+                    id="phone"
+                    name="phone"
+                    value={fields.phone}
+                    onChange={updateField}
+                    type="tel"
+                    autoComplete="tel"
+                    maxLength={40}
+                    placeholder={t(dictionary.contact.phonePlaceholder, lang)}
                   />
                 </div>
               </div>

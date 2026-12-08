@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
   <title>Dié Niang — DN</title>
-  <rect width="64" height="64" rx="13" fill="#111111"/>
+  <rect width="64" height="64" rx="13" fill="#591c30"/>
   <svg x="4" y="4" width="56" height="56" viewBox="30 35 440 440" fill="none">
-    <g transform="translate(0 -62.5) scale(1 1.25)" stroke="#ffffff" stroke-width="15" stroke-linejoin="miter">
+    <g transform="translate(0 -62.5) scale(1 1.25)" stroke="#f8f4ed" stroke-width="15" stroke-linejoin="miter">
       <path d="M65 110H180L320 250L180 390H65V110Z"/>
       <path d="M102 148H164L266 250L164 352H102V148Z"/>
       <path d="M245 390V110L435 390V110"/>
