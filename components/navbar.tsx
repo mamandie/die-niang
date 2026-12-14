@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { ArrowUpRight, Menu, X, Moon, Sun, Send } from "lucide-react"
 import { BrandMark } from "@/components/brand-mark"
 import { useLanguage } from "@/components/language-provider"
@@ -15,14 +15,38 @@ export function Navbar() {
   const { theme, toggleTheme } = useTheme()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [overDarkSection, setOverDarkSection] = useState(false)
+  const navRef = useRef<HTMLElement>(null)
   const fr = lang === "fr"
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 80)
-    onScroll()
-    window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
-  }, [])
+    const darkSections = Array.from(document.querySelectorAll<HTMLElement>(".forest-section"))
+    const updateHeader = () => {
+      setScrolled(window.scrollY > 80)
+      const nav = navRef.current
+      if (theme !== "light" || !nav) {
+        setOverDarkSection(false)
+        return
+      }
+      // The fixed navigation needs the colors of the section beneath it.
+      const bounds = nav.getBoundingClientRect()
+      const midpoint = bounds.top + bounds.height / 2
+      setOverDarkSection(darkSections.some(section => {
+        const rect = section.getBoundingClientRect()
+        return rect.top <= midpoint && rect.bottom > midpoint
+      }))
+    }
+    updateHeader()
+    window.addEventListener("scroll", updateHeader, { passive: true })
+    window.addEventListener("resize", updateHeader)
+    const resizeObserver = new ResizeObserver(updateHeader)
+    resizeObserver.observe(document.body)
+    return () => {
+      window.removeEventListener("scroll", updateHeader)
+      window.removeEventListener("resize", updateHeader)
+      resizeObserver.disconnect()
+    }
+  }, [theme])
 
   useEffect(() => {
     if (!open) return
@@ -32,10 +56,10 @@ export function Navbar() {
   }, [open])
 
   return (
-    <header className={`site-header${scrolled ? " is-scrolled" : ""}${open ? " menu-open" : ""}`}>
+    <header className={`site-header${scrolled ? " is-scrolled" : ""}${overDarkSection ? " over-dark-section" : ""}${open ? " menu-open" : ""}`}>
       <a href="#main-content" className="skip-link">{fr ? "Aller au contenu" : "Skip to content"}</a>
       <div className="header-shell">
-        <nav className="main-nav" aria-label={fr ? "Navigation principale" : "Main navigation"}>
+        <nav ref={navRef} className="main-nav" aria-label={fr ? "Navigation principale" : "Main navigation"}>
           <a href="#top" className="header-brand" onClick={() => setOpen(false)} aria-label="Dié Niang — Accueil"><BrandMark /></a>
           <div className="desktop-nav">
             {mainSections.map(section => <a key={section} href={`#${section}`}>{t(dictionary.nav[section], lang)}</a>)}

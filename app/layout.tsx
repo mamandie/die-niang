@@ -9,7 +9,7 @@ export const metadata = seoMetadata;
 
 export const viewport: Viewport = {
   colorScheme: "light dark",
-  themeColor: "#0e0e0e",
+  themeColor: "#050505",
 };
 
 export default function RootLayout({

@@ -138,52 +138,52 @@
   --gradient: linear-gradient(110deg, #591c30 0%, #805d30 100%);
 }
 
-/* Charcoal and ivory keep burgundy focused on small accents. */
+/* Neutral near-black surfaces throughout the black theme. */
 :root.dark {
   color-scheme: dark;
-  --background: #0e0e0e;
+  --background: #050505;
   --foreground: #f2ede6;
-  --card: #201e1e;
+  --card: #0b0b0b;
   --card-foreground: #f2ede6;
-  --popover: #191718;
+  --popover: #0b0b0b;
   --popover-foreground: #f2ede6;
   --primary: #f2ede6;
-  --primary-foreground: #0e0e0e;
-  --secondary: #2a2627;
+  --primary-foreground: #050505;
+  --secondary: #141414;
   --secondary-foreground: #f2ede6;
-  --muted: #2a2627;
-  --muted-foreground: #b8afac;
+  --muted: #141414;
+  --muted-foreground: #b8b8b8;
   --accent: #d08a9d;
-  --accent-foreground: #0e0e0e;
+  --accent-foreground: #050505;
   --destructive: #ff98a8;
-  --border: #403a3c;
-  --input: #827779;
+  --border: #2a2a2a;
+  --input: #737373;
   --ring: #d08a9d;
-  --section-tint: #171616;
-  --forest-background: #0e0e0e;
-  --surface-glass-highlight: #f2ede610;
-  --hero-bg: #0e0e0e;
+  --section-tint: #050505;
+  --forest-background: #050505;
+  --surface-glass-highlight: #ffffff08;
+  --hero-bg: #050505;
   --hero-ink: #f2ede6;
-  --hero-muted: #b8afac;
-  --header-bg: #0e0e0ee6;
-  --menu-bg: #191718;
-  --menu-border: #403a3c;
+  --hero-muted: #b8b8b8;
+  --header-bg: #050505ee;
+  --menu-bg: #0b0b0b;
+  --menu-border: #2a2a2a;
   --menu-ink: #f2ede6;
-  --hero-panel-bg: #191718;
-  --hero-panel-ink: #b8afac;
-  --hero-panel-border: #403a3c;
+  --hero-panel-bg: #0b0b0b;
+  --hero-panel-ink: #b8b8b8;
+  --hero-panel-border: #2a2a2a;
   --hero-panel-accent: #f2ede6;
   --ambient-filter: none;
-  --ambient-opacity: .45;
-  --ambient-polygon: #292726;
-  --ambient-line: #1a1918;
-  --ambient-small: #aba39a;
-  --ambient-orb: #403b38;
-  --ambient-warm: #842d45;
-  --ambient-large: #1f1e1d;
-  --brand-highlight: #cec8c0;
-  --brand-mid: #9d9690;
-  --brand-shadow: #56514e;
+  --ambient-opacity: .3;
+  --ambient-polygon: #141414;
+  --ambient-line: #101010;
+  --ambient-small: #9b9b9b;
+  --ambient-orb: #242424;
+  --ambient-warm: #1c1c1c;
+  --ambient-large: #111111;
+  --brand-highlight: #cecece;
+  --brand-mid: #9d9d9d;
+  --brand-shadow: #565656;
   --hero-glow: #00000000;
   --button-ink: #f2ede6;
   --button-bg: #842d45;
@@ -220,9 +220,6 @@ html[data-enhanced="true"]:has(.hero-section[data-portfolio-open="false"]) body 
 .section-tint { background: var(--section-tint); }
 .section-tint[id] { scroll-margin-top: 18px; }
 .forest-section { color-scheme: dark; background: var(--forest-background); color: var(--foreground); }
-/* Alternate full-width surfaces without changing content geometry or motion. */
-:root.dark #portfolio-content > :nth-child(odd) { background-color: var(--section-tint); }
-:root.dark #portfolio-content > :nth-child(even) { background-color: var(--background); }
 :root.light .forest-section {
   --background: #35131f;
   --foreground: #f5ebdd;
@@ -497,7 +494,7 @@ html[data-enhanced="true"]:has(.hero-section[data-portfolio-open="false"]) body 
 .contact-background { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .contact-backdrop { object-fit: cover; object-position: center; }
 .contact-background::after { content: ""; position: absolute; inset: 0; background: #35131fe6; }
-:root.dark .contact-background::after { background: color-mix(in srgb, var(--section-tint) 90%, transparent); }
+:root.dark .contact-background::after { background: var(--background); }
 .contact-content { position: relative; z-index: 1; }
 .contact-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 85px; max-width: 1000px; margin-inline: auto; align-items: center; }
 .contact-email { display: inline-flex; align-items: center; gap: 12px; font-size: clamp(17px, 2vw, 22px); font-weight: 600; line-height: 1.6; letter-spacing: -.8px; color: var(--primary); padding-block: 12px; overflow-wrap: anywhere; }
@@ -641,6 +638,7 @@ html[data-enhanced="true"]:has(.hero-section[data-portfolio-open="false"]) body 
 .site-header a, .site-header button, .mobile-nav { pointer-events: auto; }
 .header-shell { position: relative; width: 90%; max-width: 1170px; margin-inline: auto; }
 .main-nav { display: flex; align-items: center; justify-content: space-between; min-height: var(--header-height); gap: 25px; transition: min-height 180ms ease; }
+:root.light .site-header.over-dark-section .main-nav { --hero-ink: #ffffff; --hero-bg: var(--forest-background); --accent: #d4b580; }
 .main-nav a, .main-nav button { text-shadow: 0 1px 6px var(--hero-bg), 0 0 12px var(--hero-bg); }
 .main-nav svg { filter: drop-shadow(0 1px 3px var(--hero-bg)); }
 .header-brand { display: block; width: 50px; height: 46px; color: var(--hero-ink); transition: opacity 160ms ease; }
@@ -750,6 +748,7 @@ html:has(.hero-about-dialog[open]) { overflow: hidden; }
 .hero-about-dialog { position: fixed; inset: 0; width: min(90%, 1200px); max-width: none; max-height: calc(100svh - 64px); min-height: min(700px, calc(100svh - 64px)); margin: auto; padding: 55px 65px; border: 0; border-radius: 10px; background: var(--hero-panel-bg); color: var(--hero-ink); pointer-events: auto; overflow: auto; opacity: 0; transform: translateY(22px) scale(.9); transition: opacity 220ms ease, transform 250ms ease, display 250ms allow-discrete, overlay 250ms allow-discrete; }
 .hero-about-dialog[open] { display: grid; grid-template-columns: 1.1fr 1fr; gap: 70px; align-items: center; opacity: 1; transform: translateY(0) scale(1); }
 .hero-about-dialog::backdrop { background: #201418bb; opacity: 0; transition: opacity 220ms ease, display 250ms allow-discrete, overlay 250ms allow-discrete; }
+:root.dark .hero-about-dialog::backdrop { background: #000000cc; }
 .hero-about-dialog[open]::backdrop { opacity: 1; }
 @starting-style {
   .hero-about-dialog[open] { opacity: 0; transform: translate(-40px, 22px) scale(.9); }
