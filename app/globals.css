@@ -138,56 +138,57 @@
   --gradient: linear-gradient(110deg, #591c30 0%, #805d30 100%);
 }
 
+/* Charcoal and ivory keep burgundy focused on small accents. */
 :root.dark {
   color-scheme: dark;
-  --background: #1c1418;
-  --foreground: #f5ebdd;
-  --card: #2d1c24;
-  --card-foreground: #f5ebdd;
-  --popover: #2d1c24;
-  --popover-foreground: #f5ebdd;
-  --primary: #d4b580;
-  --primary-foreground: #1c1418;
-  --secondary: #502737;
-  --secondary-foreground: #f5ebdd;
-  --muted: #2d1c24;
-  --muted-foreground: #c5b2ae;
-  --accent: #d4b580;
-  --accent-foreground: #1c1418;
+  --background: #0e0e0e;
+  --foreground: #f2ede6;
+  --card: #201e1e;
+  --card-foreground: #f2ede6;
+  --popover: #191718;
+  --popover-foreground: #f2ede6;
+  --primary: #f2ede6;
+  --primary-foreground: #0e0e0e;
+  --secondary: #2a2627;
+  --secondary-foreground: #f2ede6;
+  --muted: #2a2627;
+  --muted-foreground: #b8afac;
+  --accent: #d08a9d;
+  --accent-foreground: #0e0e0e;
   --destructive: #ff98a8;
-  --border: #60414d;
-  --input: #967180;
-  --ring: #d4b580;
-  --section-tint: #2d1c24;
-  --forest-background: #1c1418;
-  --surface-glass-highlight: #d4b5801a;
-  --hero-bg: #1c1418;
-  --hero-ink: #f5ebdd;
-  --hero-muted: #c5b2ae;
-  --header-bg: #2d1c24e6;
-  --menu-bg: #2d1c24;
-  --menu-border: #60414d;
-  --menu-ink: #f5ebdd;
-  --hero-panel-bg: #2d1c24;
-  --hero-panel-ink: #c5b2ae;
-  --hero-panel-border: #60414d;
-  --hero-panel-accent: #d4b580;
+  --border: #403a3c;
+  --input: #827779;
+  --ring: #d08a9d;
+  --section-tint: #171616;
+  --forest-background: #0e0e0e;
+  --surface-glass-highlight: #f2ede610;
+  --hero-bg: #0e0e0e;
+  --hero-ink: #f2ede6;
+  --hero-muted: #b8afac;
+  --header-bg: #0e0e0ee6;
+  --menu-bg: #191718;
+  --menu-border: #403a3c;
+  --menu-ink: #f2ede6;
+  --hero-panel-bg: #191718;
+  --hero-panel-ink: #b8afac;
+  --hero-panel-border: #403a3c;
+  --hero-panel-accent: #f2ede6;
   --ambient-filter: none;
-  --ambient-opacity: .62;
-  --ambient-polygon: #502737;
-  --ambient-line: #2d1c24;
-  --ambient-small: #853d56;
-  --ambient-orb: #60414d;
-  --ambient-warm: #805d30;
-  --ambient-large: #2d1c24;
-  --brand-highlight: #edd8b8;
-  --brand-mid: #d4b580;
-  --brand-shadow: #805d30;
-  --hero-glow: #853d5626;
-  --button-ink: #fff3e5;
-  --button-bg: #853d56;
-  --button-hover: #591c30;
-  --gradient: linear-gradient(110deg, #853d56 0%, #d4b580 100%);
+  --ambient-opacity: .45;
+  --ambient-polygon: #292726;
+  --ambient-line: #1a1918;
+  --ambient-small: #aba39a;
+  --ambient-orb: #403b38;
+  --ambient-warm: #842d45;
+  --ambient-large: #1f1e1d;
+  --brand-highlight: #cec8c0;
+  --brand-mid: #9d9690;
+  --brand-shadow: #56514e;
+  --hero-glow: #00000000;
+  --button-ink: #f2ede6;
+  --button-bg: #842d45;
+  --button-hover: #9b3955;
+  --gradient: linear-gradient(110deg, #842d45 0%, #d08a9d 100%);
 }
 
 @layer base {
@@ -487,6 +488,9 @@ html[data-enhanced="true"]:has(.hero-section[data-portfolio-open="false"]) body 
 @supports ((backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px))) {
   .service-item { background: #2d1c2499; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
 }
+:root.dark .services-section { border-color: color-mix(in srgb, var(--primary) 10%, transparent); }
+:root.dark .services-section .section-heading > p, :root.dark .service-item > p { color: var(--muted-foreground); }
+:root.dark .service-item { background: var(--card); border-color: var(--border); box-shadow: inset 0 1px 0 var(--surface-glass-highlight), 0 12px 30px #00000026; }
 
 /* Contact */
 .contact-section { position: relative; isolation: isolate; overflow: hidden; background: var(--forest-background); }
@@ -696,6 +700,9 @@ html[data-enhanced="true"]:has(.hero-section[data-portfolio-open="false"]) body 
 .hero-visual-frame { position: absolute; inset: 5% 4%; border: 1px solid var(--hero-panel-border); border-radius: 52px; background: #fff9ef08; transform: rotate(-10deg); }
 .hero-emblem { position: absolute; left: 50%; top: 50%; width: 88%; max-width: 520px; aspect-ratio: 430 / 355; transform: translate(-50%, -50%); pointer-events: none; }
 .hero-orbit { position: absolute; z-index: 1; inset: 27% -5%; border: 2px solid var(--button-bg); border-top-color: transparent; border-left-color: var(--brand-mid); border-radius: 50%; opacity: .75; transform: rotate(-23deg); }
+:root.dark .hero-emblem { width: 76%; max-width: 460px; opacity: .72; }
+:root.dark .hero-visual-frame { background: #f2ede603; }
+:root.dark .hero-orbit { border-right-color: var(--brand-mid); border-bottom-color: var(--brand-mid); opacity: .5; }
 .hero-tech { position: absolute; z-index: 2; display: grid; place-items: center; width: clamp(64px, 6.5vw, 100px); aspect-ratio: 1; border: 1px solid var(--hero-panel-border); border-radius: 24px; background: var(--hero-panel-bg); color: var(--brand-mid); box-shadow: 0 8px 30px #35131f12; }
 .hero-tech svg { width: 43%; height: 43%; stroke-width: 1.6; }
 .hero-tech-code { top: 1%; left: 3%; transform: rotate(9deg); }
@@ -713,7 +720,7 @@ html[data-enhanced="true"]:has(.hero-section[data-portfolio-open="false"]) body 
 .hero-work-link > svg { transition: transform 180ms ease; }
 .hero-work-link:hover > svg { transform: translateY(5px); }
 
-/* Solid burgundy buttons, with no gradient or glass overlay. */
+/* Solid theme-colored buttons, with no gradient or glass overlay. */
 .primary-button, .hero-about-button, .hero-work-link > span, .contact-form button[type=submit] {
   background: var(--button-bg);
   color: var(--button-ink);
@@ -732,6 +739,10 @@ html[data-enhanced="true"]:has(.hero-section[data-portfolio-open="false"]) body 
 .hero-actions .hero-about-button { min-height: 50px; padding: 12px 21px; border: 1px solid var(--hero-ink); border-radius: 12px; background: var(--hero-panel-bg); color: var(--hero-ink); box-shadow: none; }
 .hero-actions .hero-about-button:hover { background: var(--secondary); border-color: var(--hero-ink); box-shadow: none; }
 .hero-actions .hero-button-arrow { display: none; }
+:root.dark .hero-actions .hero-about-button { background: transparent; border-color: var(--hero-panel-border); }
+:root.dark .hero-actions .hero-about-button:hover { background: var(--secondary); border-color: var(--hero-muted); }
+:root.dark .hero-work-link > span { background: transparent; border-color: var(--border); color: var(--hero-muted); box-shadow: none; }
+:root.dark .hero-work-link:hover > span { background: var(--secondary); border-color: var(--hero-muted); color: var(--hero-ink); }
 
 /* Native dialog supplies focus trapping, Escape and return focus. */
 html:has(.hero-about-dialog[open]) { overflow: hidden; }
