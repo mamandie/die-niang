@@ -129,7 +129,7 @@ export function Projects({ projects }: { projects: Project[] }) {
               <p>{t(project.description, lang)}</p>
               <ul className="project-tags" aria-label="Technologies">{project.tags.map(tag => <li key={tag}>#{tag.toLowerCase().replaceAll(" ", "")}</li>)}</ul>
               <div className="project-links">
-                {project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="text-link" aria-label={`${project.format === "mobile" ? (fr ? "Voir le site" : "Visit website") : t(dictionary.projects.demo, lang)} — ${project.title}`}>{project.format === "mobile" ? (fr ? "Voir le site" : "Visit website") : t(dictionary.projects.demo, lang)}<ArrowUpRight size={17} aria-hidden="true" /></a>}
+                {project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="text-link" aria-label={`${project.format === "mobile" ? (fr ? "Voir sur l’App Store" : "View on the App Store") : t(dictionary.projects.demo, lang)} — ${project.title}`}>{project.format === "mobile" ? (fr ? "Voir sur l’App Store" : "View on the App Store") : t(dictionary.projects.demo, lang)}<ArrowUpRight size={17} aria-hidden="true" /></a>}
                 {project.repoUrl && <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="project-code" aria-label={`GitHub — ${project.title}`}><Github size={16} aria-hidden="true" />Code</a>}
               </div>
             </article>

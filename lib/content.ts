@@ -132,7 +132,7 @@ export const projects: Project[] = [
     },
     tags: ["Flutter", "Dart", "NestJS", "TypeScript"],
     image: "",
-    demoUrl: "https://ayostaff.com/",
+    demoUrl: "https://apps.apple.com/us/app/ayostaff/id6822764716",
     format: "mobile",
   },
   {
